@@ -1,0 +1,103 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090b18">
+<title>SocialBoost AI</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#090b18;color:#fff;font-family:Arial,sans-serif}
+header{padding:22px 7%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #252943}
+.logo{font-size:23px;font-weight:bold}
+.logo span{color:#9875ff}
+nav a{color:#c4c6dc;text-decoration:none;margin-left:20px;font-size:14px}
+main{max-width:950px;margin:auto;padding:65px 22px}
+.tag{color:#a78bfa;font-size:13px;font-weight:bold}
+h1{font-size:clamp(35px,7vw,58px);line-height:1.08;margin:18px 0}
+h1 span{color:#a78bfa}
+.subtitle{color:#aeb3cc;line-height:1.7;max-width:600px}
+.panel{margin-top:38px;background:#14182b;border:1px solid #303653;border-radius:18px;padding:25px}
+label{display:block;margin:18px 0 9px;color:#dce0f7;font-size:14px}
+input,select,textarea{width:100%;padding:14px;border:1px solid #353b59;border-radius:10px;background:#0d1122;color:white;font-size:15px}
+textarea{min-height:90px;resize:vertical}
+button{border:0;border-radius:10px;padding:15px 20px;background:#8057ed;color:white;font-weight:bold;font-size:15px;cursor:pointer}
+#generate{width:100%;margin-top:22px}
+#result{display:none;margin-top:25px;background:#0d1122;border-radius:12px;padding:20px;white-space:pre-wrap;line-height:1.7}
+footer{text-align:center;padding:35px;color:#777f9e;font-size:12px}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">SocialBoost <span>AI ✦</span></div>
+<nav><a href="#studio">Studio IA</a></nav>
+</header>
+<main>
+<div class="tag">✦ TON ASSISTANT DE CONTENU IA</div>
+<h1>Fais grandir tes réseaux avec <span>l'intelligence artificielle.</span></h1>
+<p class="subtitle">Crée des idées de vidéos, des scripts et des publications pour développer ta présence sur les réseaux sociaux.</p>
+<section class="panel" id="studio">
+<h2>✦ Ton Studio IA</h2>
+<label for="activity">Ton activité</label>
+<input id="activity" placeholder="Ex : boutique de vêtements">
+<label for="product">Que veux-tu promouvoir ?</label>
+<textarea id="product" placeholder="Décris ton produit ou ton service..."></textarea>
+<label for="network">Réseau social</label>
+<select id="network">
+<option>TikTok</option>
+<option>Instagram</option>
+<option>Facebook</option>
+</select>
+<label for="tone">Ton de communication</label>
+<select id="tone">
+<option>Dynamique</option>
+<option>Professionnel</option>
+<option>Drôle</option>
+<option>Pédagogique</option>
+</select>
+<button id="generate" onclick="generateContent()">✨ Générer mon contenu</button>
+<div id="result"></div>
+</section>
+</main>
+<footer>© 2026 SocialBoost AI — Tous droits réservés</footer>
+<script>
+function generateContent(){
+const activity=document.getElementById('activity').value.trim();
+const product=document.getElementById('product').value.trim();
+const network=document.getElementById('network').value;
+const tone=document.getElementById('tone').value;
+const result=document.getElementById('result');
+if(!activity||!product){
+alert("Remplis ton activité et ton produit avant de générer.");
+return;
+}
+const text=`RÉSEAU : ${network}
+
+ACTIVITÉ : ${activity}
+
+OBJECTIF : ${product}
+
+TON : ${tone}
+
+ACCROCHE :
+Tu connais déjà ${product} ? Découvre pourquoi cela pourrait t'intéresser !
+
+SCRIPT :
+1. Présente ton activité : ${activity}.
+2. Montre ton produit : ${product}.
+3. Explique son principal avantage.
+4. Invite les personnes à en savoir plus.
+
+LÉGENDE :
+Découvre notre univers ! ✨
+Abonne-toi pour ne rien manquer.
+
+HASHTAGS :
+#${network} #entrepreneur #business #decouverte`;
+result.textContent=text;
+result.style.display="block";
+}
+</script>
+</body>
+</html>
